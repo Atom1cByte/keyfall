@@ -1,0 +1,136 @@
+# keyfall scan rules: unauthenticated fingerprints, community-contributed.
+#
+# Schema (YAML list of rules):
+#   id           unique rule id (also reported as rule_id in a fingerprint)
+#   vendor       vendor name for the atlas join
+#   product      product/model name
+#   match        map of field -> case-insensitive regex; ALL listed fields must
+#                match (AND), at least one field is required. Fields:
+#                ssh_banner, http_title, http_server, tls_subject, tls_issuer
+#   version      optional: from = field name, regex = pattern with a named
+#                (?P<version>...) group
+#   confidence   low (generic) | medium (vendor title/banner) | high (cert)
+#
+# Regexes are single-quoted so backslashes reach re.compile unchanged.
+
+- id: openwrt-luci
+  vendor: OpenWrt
+  product: openwrt
+  match:
+    http_title: 'LuCI|OpenWrt'
+  confidence: medium
+
+- id: dropbear-ssh
+  vendor: dropbear
+  product: dropbear
+  match:
+    ssh_banner: '^SSH-2\.0-dropbear_'
+  version:
+    from: ssh_banner
+    regex: '^SSH-2\.0-dropbear_(?P<version>[\d.]+)'
+  confidence: low             # generic SSH implementation, many vendors
+
+- id: mikrotik-routeros-http
+  vendor: MikroTik
+  product: routeros
+  match:
+    http_title: 'RouterOS router configuration page'
+  confidence: medium
+
+- id: mikrotik-routeros-ssh
+  vendor: MikroTik
+  product: routeros
+  match:
+    ssh_banner: 'ROSSSH'
+  confidence: medium
+
+- id: ubiquiti-unifi
+  vendor: Ubiquiti
+  product: unifi
+  match:
+    http_title: 'UniFi|EdgeOS'
+  confidence: medium
+
+- id: fortinet-fortigate-subject
+  vendor: Fortinet
+  product: fortigate
+  match:
+    tls_subject: 'FortiGate|Fortinet'
+  confidence: high            # certificate-derived vendor match
+
+- id: fortinet-fortigate-issuer
+  vendor: Fortinet
+  product: fortigate
+  match:
+    tls_issuer: 'FortiGate|Fortinet'
+  confidence: high            # certificate-derived vendor match
+
+- id: citrix-netscaler
+  vendor: Citrix
+  product: netscaler-adc
+  match:
+    http_title: 'Citrix Gateway|NetScaler'
+  confidence: medium
+
+- id: ivanti-connect-secure
+  vendor: Ivanti
+  product: connect-secure
+  match:
+    http_title: 'Ivanti Connect Secure|Pulse Connect Secure'
+  confidence: medium
+
+- id: paloalto-globalprotect
+  vendor: Palo Alto Networks
+  product: globalprotect
+  match:
+    http_title: 'GlobalProtect Portal'
+  confidence: medium
+
+- id: synology-dsm
+  vendor: Synology
+  product: dsm
+  match:
+    http_title: 'Synology'
+  confidence: medium
+
+- id: hikvision-server
+  vendor: Hikvision
+  product: camera
+  match:
+    http_server: 'App-webs'
+  confidence: medium
+
+- id: hikvision-title
+  vendor: Hikvision
+  product: camera
+  match:
+    http_title: 'Hikvision'
+  confidence: medium
+
+- id: tplink
+  vendor: TP-LINK
+  product: tplink
+  match:
+    http_title: 'TP-LINK|TL-'
+  confidence: medium
+
+- id: esphome-title
+  vendor: ESPHome
+  product: esphome
+  match:
+    http_title: ' - ESPHome'
+  confidence: low             # generic firmware, many devices
+
+- id: esphome-server
+  vendor: ESPHome
+  product: esphome
+  match:
+    http_server: 'ESPHome'
+  confidence: low             # generic firmware, many devices
+
+- id: tasmota
+  vendor: Tasmota
+  product: tasmota
+  match:
+    http_title: 'Tasmota'
+  confidence: low             # generic firmware, many devices

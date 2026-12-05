@@ -1,0 +1,135 @@
+# keyfall chip table: what the silicon (boot ROM + fuses) can verify, and how many times the root can change.
+#
+# Fields
+#   rom_algs        algorithms the boot ROM can verify the first-stage image with (model.ALGS names)
+#   anchor_storage  where the root of trust lives (efuse | otp | rom)
+#   key_slots       how many root key digests can be provisioned (null = unknown)
+#   revocable       whether a slot can be revoked so a spare slot takes over
+#   pq_rom          true only if the ROM can verify a post-quantum signature
+#   verified        true = each field checked against vendor documentation (docs/research/chip-table-check.md, 2026-12-05)
+#   source          primary documentation
+#
+# Rule of thumb encoded by classify.py:
+#   pq_rom false  -> no post-quantum secure boot is ever possible on this silicon.
+#   weak-curve anchor + spare revocable slot + a non-weak rom_alg -> "fixable-limited" (rotate to e.g. RSA-3072 as a stopgap)
+#   weak-curve anchor and no such path -> "unfixable-in-silicon"
+
+esp32:
+  rom_algs: [rsa-3072]          # Secure Boot V2 (chip rev v3.0+). Older revs: Secure Boot V1 only.
+  anchor_storage: efuse
+  key_slots: 1
+  revocable: false
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/secure-boot-v2.html
+  notes: "ESP32 < v3.0 supports only Secure Boot V1: bootloader protected by an eFuse AES key, app signed with ECDSA P-256 key embedded in the (unchangeable) bootloader."
+
+esp32-s2:
+  rom_algs: [rsa-3072]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/security/secure-boot-v2.html
+
+esp32-s3:
+  rom_algs: [rsa-3072]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/secure-boot-v2.html
+
+esp32-c3:
+  rom_algs: [rsa-3072]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/security/secure-boot-v2.html
+
+esp32-c2:
+  rom_algs: [ecdsa-p192, ecdsa-p256]
+  anchor_storage: efuse
+  key_slots: 1
+  revocable: false
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c2/security/secure-boot-v2.html
+  notes: "ECDSA only. Every secure-boot-enabled ESP32-C2 roots trust in a 256-bit-or-smaller curve with one unrevocable slot."
+
+esp32-c6:
+  rom_algs: [rsa-3072, ecdsa-p256]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/security/secure-boot-v2.html
+
+esp32-h2:
+  rom_algs: [rsa-3072, ecdsa-p256]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32h2/security/secure-boot-v2.html
+
+esp32-c5:
+  rom_algs: [rsa-3072, ecdsa-p256, ecdsa-p384]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/security/secure-boot-v2.html
+
+esp32-p4:
+  rom_algs: [rsa-3072, ecdsa-p256, ecdsa-p384]
+  anchor_storage: efuse
+  key_slots: 3
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/security/secure-boot-v2.html
+
+raspberrypi-4:
+  rom_algs: [rsa-2048]
+  anchor_storage: otp
+  key_slots: 1
+  revocable: false
+  pq_rom: false
+  verified: true
+  source: https://github.com/raspberrypi/usbboot/blob/master/secure-boot-recovery/README.md
+
+raspberrypi-5:
+  rom_algs: [rsa-2048]
+  anchor_storage: otp
+  key_slots: 1
+  revocable: false
+  pq_rom: false
+  verified: true
+  source: https://github.com/raspberrypi/usbboot/blob/master/secure-boot-recovery5/README.md
+
+imx8m:
+  rom_algs: [rsa-1024, rsa-2048, rsa-3072, rsa-4096]   # HABv4 (AN4581 Rev. 4)
+  anchor_storage: efuse
+  key_slots: 4                  # SRK table of 4, SRK hash fused, per-key revocation fuses
+  revocable: true
+  pq_rom: false
+  verified: true
+  source: https://github.com/nxp-imx/uboot-imx/blob/lf_v2026.04/doc/imx/habv4/guides/mx8m_secure_boot.txt
+
+imx95:
+  rom_algs: [ecdsa-p256, ecdsa-p384, ecdsa-p521, rsa-2048, rsa-3072, rsa-4096, ml-dsa-65, ml-dsa-87]
+  anchor_storage: efuse
+  key_slots: 4
+  revocable: true
+  pq_rom: true                  # AHAB v2 hybrid ECDSA + ML-DSA, verified by the EdgeLock Enclave
+  verified: true
+  source: https://docs.nxp.com/bundle/UG10158/page/topics/verifying_images_with_ahab.html
+  notes: "ML-DSA requires B0 silicon; A1 parts have no PQC support."

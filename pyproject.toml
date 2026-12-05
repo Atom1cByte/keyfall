@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keyfall"
+version = "0.1.0"
+description = "Find what your firmware trusts, whether it can ever go post-quantum, and prove it."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Atom1cByte" }]
+keywords = ["post-quantum", "pqc", "firmware", "secure-boot", "cbom", "u-boot", "esp32", "mcuboot", "iot-security", "cryptographic-inventory"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "cryptography>=51",
+  "pyyaml>=6",
+  "PySquashfsImage>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "imgtool>=2.1", "esptool>=4.8"]
+
+[project.urls]
+Homepage = "https://github.com/Atom1cByte/keyfall"
+Issues = "https://github.com/Atom1cByte/keyfall/issues"
+
+[project.scripts]
+keyfall = "keyfall.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/keyfall"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
