@@ -1,0 +1,247 @@
+# Publicly downloadable firmware images used for the keyfall corpus.
+# Every URL below was confirmed with a HEAD request (HTTP 200) and is < 60 MB.
+# Fields: vendor, model, version, url, category.
+#
+# Sources:
+#   OpenWrt 24.10.4 release image directory listings:
+#     https://downloads.openwrt.org/releases/24.10.4/targets/
+#   MikroTik RouterOS package repository (directory listing mirrored at
+#     https://www.mikrotik-software.de/download.mikrotik.com/routeros/7.19.1/):
+#     https://download.mikrotik.com/routeros/7.19.1/
+#   Tasmota release binary listing: https://ota.tasmota.com/tasmota32/release/
+#   WLED GitHub release v16.0.1 asset list: https://api.github.com/repos/wled/WLED/releases/latest
+#   Ubiquiti firmware catalogue API (data links): https://fw-update.ui.com/api/firmware-latest
+
+- vendor: OpenWrt
+  model: 8dev Carambola2
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ath79/generic/openwrt-24.10.4-ath79-generic-8dev_carambola2-squashfs-sysupgrade.bin
+  category: openwrt-ath79-sysupgrade
+
+- vendor: OpenWrt
+  model: AVM FRITZ!Box 4020
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ath79/generic/openwrt-24.10.4-ath79-generic-avm_fritz4020-squashfs-sysupgrade.bin
+  category: openwrt-ath79-sysupgrade
+
+- vendor: OpenWrt
+  model: ASUS RP-AC66
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ath79/generic/openwrt-24.10.4-ath79-generic-asus_rp-ac66-squashfs-factory.bin
+  category: openwrt-ath79-factory
+
+- vendor: OpenWrt
+  model: 8dev Rambutan
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ath79/nand/openwrt-24.10.4-ath79-nand-8dev_rambutan-squashfs-factory.bin
+  category: openwrt-ath79-nand-factory
+
+- vendor: OpenWrt
+  model: Ubiquiti EdgeRouter X
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ramips/mt7621/openwrt-24.10.4-ramips-mt7621-ubnt_edgerouter-x-squashfs-sysupgrade.bin
+  category: openwrt-ramips-mt7621-sysupgrade
+
+- vendor: OpenWrt
+  model: Ubiquiti EdgeRouter 4
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/octeon/generic/openwrt-24.10.4-octeon-generic-ubnt_edgerouter-4-squashfs-sysupgrade.tar
+  category: openwrt-octeon-sysupgrade
+
+- vendor: OpenWrt
+  model: ASUS RT-AX89X
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/qualcommax/ipq807x/openwrt-24.10.4-qualcommax-ipq807x-asus_rt-ax89x-squashfs-sysupgrade.bin
+  category: openwrt-qualcommax-sysupgrade
+
+- vendor: OpenWrt
+  model: GL.iNet GL-MT3000
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/mediatek/filogic/openwrt-24.10.4-mediatek-filogic-glinet_gl-mt3000-squashfs-sysupgrade.bin
+  category: openwrt-mediatek-filogic-sysupgrade
+
+- vendor: OpenWrt
+  model: Linksys EA7500 v3
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/mediatek/mt7629/openwrt-24.10.4-mediatek-mt7629-linksys_ea7500-v3-squashfs-sysupgrade.bin
+  category: openwrt-mediatek-sysupgrade
+
+- vendor: OpenWrt
+  model: ASUS RT-AC58U
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ipq40xx/generic/openwrt-24.10.4-ipq40xx-generic-asus_rt-ac58u-squashfs-sysupgrade.bin
+  category: openwrt-ipq40xx-sysupgrade
+
+- vendor: OpenWrt
+  model: ASUS RT4230W REV6
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ipq806x/generic/openwrt-24.10.4-ipq806x-generic-askey_rt4230w-rev6-squashfs-sysupgrade.bin
+  category: openwrt-ipq806x-sysupgrade
+
+- vendor: OpenWrt
+  model: Buffalo WXR-2533DHP
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/ipq806x/generic/openwrt-24.10.4-ipq806x-generic-buffalo_wxr-2533dhp-squashfs-sysupgrade.bin
+  category: openwrt-ipq806x-sysupgrade
+
+- vendor: OpenWrt
+  model: Arcadyan VGV7510KW22
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/lantiq/xrx200/openwrt-24.10.4-lantiq-xrx200-arcadyan_vgv7510kw22-nor-squashfs-sysupgrade.bin
+  category: openwrt-lantiq-sysupgrade
+
+- vendor: OpenWrt
+  model: Buffalo LS220DE
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/mvebu/cortexa9/openwrt-24.10.4-mvebu-cortexa9-buffalo_ls220de-squashfs-sysupgrade.bin
+  category: openwrt-mvebu-sysupgrade
+
+- vendor: OpenWrt
+  model: WatchGuard Firebox M300
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/qoriq/generic/openwrt-24.10.4-qoriq-generic-watchguard_firebox-m300-squashfs-sysupgrade.img.gz
+  category: openwrt-qoriq-sysupgrade
+
+- vendor: OpenWrt
+  model: Zyxel XGS1250-12
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/realtek/rtl930x/openwrt-24.10.4-realtek-rtl930x-zyxel_xgs1250-12-squashfs-sysupgrade.bin
+  category: openwrt-realtek-sysupgrade
+
+- vendor: OpenWrt
+  model: Allnet All-SG8208M
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/realtek/rtl838x/openwrt-24.10.4-realtek-rtl838x-allnet_all-sg8208m-squashfs-sysupgrade.bin
+  category: openwrt-realtek-sysupgrade
+
+- vendor: OpenWrt
+  model: FriendlyARM NanoPi R4S
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/rockchip/armv8/openwrt-24.10.4-rockchip-armv8-friendlyarm_nanopi-r4s-squashfs-sysupgrade.img.gz
+  category: openwrt-rockchip-sysupgrade
+
+- vendor: OpenWrt
+  model: Raspberry Pi 4B
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/bcm27xx/bcm2711/openwrt-24.10.4-bcm27xx-bcm2711-rpi-4-squashfs-sysupgrade.img.gz
+  category: openwrt-bcm27xx-sysupgrade
+
+- vendor: OpenWrt
+  model: Netgear R8000P
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/bcm4908/generic/openwrt-24.10.4-bcm4908-generic-netgear_r8000p-squashfs.bin
+  category: openwrt-bcm4908-sysupgrade
+
+- vendor: OpenWrt
+  model: ASUS GT-AC5300
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/bcm4908/generic/openwrt-24.10.4-bcm4908-generic-asus_gt-ac5300-squashfs.bin
+  category: openwrt-bcm4908-sysupgrade
+
+- vendor: OpenWrt
+  model: Generic x86/64
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/x86/64/openwrt-24.10.4-x86-64-generic-squashfs-combined.img.gz
+  category: openwrt-x86-combined
+
+- vendor: OpenWrt
+  model: ARM SystemReady (armsr/armv8)
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/armsr/armv8/openwrt-24.10.4-armsr-armv8-generic-squashfs-combined-efi.img.gz
+  category: openwrt-armsr-combined
+
+- vendor: OpenWrt
+  model: D-Link DIR-885L
+  version: 24.10.4
+  url: https://downloads.openwrt.org/releases/24.10.4/targets/bcm53xx/generic/openwrt-24.10.4-bcm53xx-generic-dlink_dir-885l-squashfs.bin
+  category: openwrt-bcm53xx-sysupgrade
+
+- vendor: MikroTik
+  model: RouterOS x86
+  version: 7.19.1
+  url: https://download.mikrotik.com/routeros/7.19.1/routeros-7.19.1.npk
+  category: routeros-npk
+
+- vendor: MikroTik
+  model: RouterOS ARM64
+  version: 7.19.1
+  url: https://download.mikrotik.com/routeros/7.19.1/routeros-7.19.1-arm64.npk
+  category: routeros-npk
+
+- vendor: MikroTik
+  model: RouterOS ARM
+  version: 7.19.1
+  url: https://download.mikrotik.com/routeros/7.19.1/routeros-7.19.1-arm.npk
+  category: routeros-npk
+
+- vendor: MikroTik
+  model: RouterOS MIPSBE
+  version: 7.19.1
+  url: https://download.mikrotik.com/routeros/7.19.1/routeros-7.19.1-mipsbe.npk
+  category: routeros-npk
+
+- vendor: Tasmota
+  model: ESP32-C3
+  version: 16.0.0
+  url: https://ota.tasmota.com/tasmota32/release/tasmota32c3.bin
+  category: tasmota-esp32-ota
+
+- vendor: Tasmota
+  model: ESP32-C6
+  version: 16.0.0
+  url: https://ota.tasmota.com/tasmota32/release/tasmota32c6.bin
+  category: tasmota-esp32-ota
+
+- vendor: Tasmota
+  model: ESP32-S3
+  version: 16.0.0
+  url: https://ota.tasmota.com/tasmota32/release/tasmota32s3.bin
+  category: tasmota-esp32-ota
+
+- vendor: Tasmota
+  model: ESP32-P4
+  version: 16.0.0
+  url: https://ota.tasmota.com/tasmota32/release/tasmota32p4.bin
+  category: tasmota-esp32-ota
+
+- vendor: WLED
+  model: ESP32-C3
+  version: 16.0.1
+  url: https://github.com/wled/WLED/releases/download/v16.0.1/WLED_16.0.1_ESP32-C3.bin
+  category: wled-esp32-release
+
+- vendor: WLED
+  model: ESP32-S3 8MB opi
+  version: 16.0.1
+  url: https://github.com/wled/WLED/releases/download/v16.0.1/WLED_16.0.1_ESP32-S3_8MB_opi.bin
+  category: wled-esp32-release
+
+- vendor: WLED
+  model: ESP32-S3 4MB qspi
+  version: 16.0.1
+  url: https://github.com/wled/WLED/releases/download/v16.0.1/WLED_16.0.1_ESP32-S3_4M_qspi.bin
+  category: wled-esp32-release
+
+- vendor: Ubiquiti
+  model: 2WA (airMAX)
+  version: 8.7.25
+  url: https://fw-download.ubnt.com/data/2WA/a614-airmax-8.7.25-efb9f44b-b378-4725-8589-8ac451a7c9f0.bin
+  category: ubiquiti-airmax
+
+- vendor: Ubiquiti
+  model: 2XC (airMAX)
+  version: 8.7.25
+  url: https://fw-download.ubnt.com/data/2XC/8ec3-airmax-8.7.25-8b37bdb3-ac89-4b7a-a4fd-27f221fb12b3.bin
+  category: ubiquiti-airmax
+
+- vendor: Ubiquiti
+  model: ACB (airCube)
+  version: 2.8.15
+  url: https://fw-download.ubnt.com/data/ACB/8bcd-aircube-2.8.15-e0764e81-b38f-4aa4-9eca-c9f6b27766f2.bin
+  category: ubiquiti-aircube
+
+- vendor: Ubiquiti
+  model: AF24 (airFiber)
+  version: 4.1.0
+  url: https://fw-download.ubnt.com/data/AF24/1dd5-airfiber-4.1.0-8784218cc3af431198188cf0223619a7.bin
+  category: ubiquiti-airfiber

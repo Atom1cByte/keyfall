@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[dev]"
+      - run: python -m pytest -q
+      - name: Demo end-to-end
+        shell: bash
+        run: |
+          python examples/make_demo_firmware.py out/demo
+          set +e
+          keyfall firmware "out/demo/*"
+          code=$?
+          # exit 3 = an image is unfixable in silicon, which the demo set includes on purpose
+          test "$code" -eq 3
