@@ -15,6 +15,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.11", "3.13"]
+        exclude:
+          # Hosted macOS arm64 capacity is limited; two parallel macos-latest
+          # jobs can leave one queued until runner acquisition times out
+          # (~15m) and fails the whole workflow. Keep one macOS cell.
+          - os: macos-latest
+            python: "3.11"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
